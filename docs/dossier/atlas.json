@@ -200,5 +200,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1190830756,
+    "repository": "jumpstartscaling/spark-arc",
+    "revision": "9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9",
+    "tree": "5406351e5ef92499083423606e692ff9eac397c1",
+    "source": "https://github.com/jumpstartscaling/spark-arc/tree/9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9",
+    "tracked_paths": 36,
+    "operations": [
+      {
+        "operation": "Resolve a location from a page slug",
+        "source": "https://github.com/jumpstartscaling/spark-arc/blob/9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9/src/utils/pseo.ts#L64-L64",
+        "folder": "https://github.com/jumpstartscaling/spark-arc/tree/9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9/src/utils",
+        "line": 64
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse 9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only 9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9 | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read resolve a location from a page slug",
+        "command": "git show 9ffc8d7f1d35e6cb62246ea56ee4efbc32ca66f9:src/utils/pseo.ts | nl -ba | sed -n '62,66p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
